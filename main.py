@@ -1,4 +1,5 @@
 from search import Search
+from startup import Startup
 
 #Products:
 PRODUCTS = [
@@ -25,6 +26,7 @@ CHOICES = [
 class Main:
     def __init__(self):
         self.search = Search()
+        self.startup = Startup()
 
     def main(self):
         print("Available Options:")
@@ -33,7 +35,10 @@ class Main:
 
         print("\n")
 
-        self.search.search()
+        userinput = self.startup.get_input()
+        if userinput == "1":
+            self.search.search()
+
 
 if __name__ == "__main__":
     main_app = Main()
