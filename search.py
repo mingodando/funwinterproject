@@ -9,12 +9,13 @@ class Search:
         self.conn = sqlite3.connect('products.db')
         self.cur = self.conn.cursor()
 
+    def main(self):
+        self.print_products()
 
     def searchfunc(self):
         search = input("Enter your search: ")
         query = ("SELECT name, stock, price, starrating, description "
         "FROM PRODUCTS WHERE name LIKE ?")
-
 
         self.cur.execute(query, ('%' + search + '%',))
         results = self.cur.fetchall()
@@ -37,7 +38,7 @@ class Search:
             for i, (name, stock, price, star_rating, description) in enumerate(results, start=1):
                 print(f"{i}. Product: {name:<20} Stock: {stock:<5} Price: {str(price):<10} "
                       f"Star Rating: {str(star_rating):<10} Description: {description}")
-                return len(results) > 1
+            return len(results) > 1
         else:
             print("Sorry, no products found!")
             return False

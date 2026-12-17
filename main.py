@@ -37,7 +37,7 @@ class Main:
 
         userinput = self.startup.get_input()
         if userinput == "1":
-            self.search.search()
+            self.search.main()
 
 
 if __name__ == "__main__":
