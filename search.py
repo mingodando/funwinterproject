@@ -17,7 +17,7 @@ class Search:
         results = self.cur.fetchall()
 
         if results:
-            for name, stock, description in results:
-                print(f"Product: {name:<20} Stock: {stock:<5} Description: {description}")
+            for name, stock, price, star_rating, description in results:
+                print(f"Product: {name:<20} Stock: {stock:<5}  Price: {price:<10} Star Rating: {star_rating:<10} Description: {description}")
         else:
             print("Sorry, no products found!")

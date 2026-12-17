@@ -14,14 +14,24 @@ PRODUCTS = [
     "10. Ryzen 9 7950X",
 ]
 
+CHOICES = [
+    "1. Search",
+    "2. Show all Products",
+    "3. View Cart",
+    "4. Checkout",
+    "5. Exit"
+]
+
 class Main:
     def __init__(self):
         self.search = Search()
 
     def main(self):
-        print("Available Products:")
-        for product in PRODUCTS:
-            print(product)
+        print("Available Options:")
+        for choice in CHOICES:
+            print(choice, end="    ")
+
+        print("\n")
 
         self.search.search()
 
