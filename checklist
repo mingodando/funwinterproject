@@ -1,0 +1,63 @@
+A customer can:
+Search the products by keyword, or list them all.
+See each product's title, description, stock, price and star rating.
+Add a product to the cart, or keep browsing.
+View the cart, change a quantity or remove an item.
+Check out: enter the distance to the shop and see the shipping cost.
+Pay by credit card (card number only) or by cash at the door.
+Get a receipt.
+
+
+This is what one run could look like:
+=== NEON NOODLES ===
+1) Search  2) Show all  3) View cart  4) Checkout  5) Quit
+Choose: 1
+Search for: spicy
+
+[2] Spicy Ramen Pack          Stock: 14   Price: 120.00
+    Rating: ★★★★☆ (4.2)
+    Five fiery noodle packs with extra chili.
+
+Open product number (0 = back): 2
+(a) Add to cart  (b) Keep browsing: a
+How many? 3
+Added 3 x Spicy Ramen Pack.
+
+Choose: 4
+Distance from the shop (km): 8
+Subtotal 360.00 + shipping 30.00 = 390.00
+Pay by (1) card or (2) cash at the door: 1
+Card number: 4111 1111 1111 1112
+Sorry, this credit card does not exist.
+Card number: 4111 1111 1111 1111
+Payment accepted. Card ending 1111.
+Thank you! Your order is on its way.
+
+
+#
+The program must
+R1: Hold at least 10 products. Each has a title, a description, a stock number, a price and a star rating from 0 to 5.
+R2: Show a product clearly: title, description, stock, price and the rating as stars (for example ★★★★☆ 4.2). A product with stock 0 shows "Out of stock".
+R3: Search by keyword in the title or the description. Upper or lower case must not matter, a part of a word must match, and "no results" must give a friendly message. The customer can also list every product.
+R4: Let the customer pick a product, then add it to the cart or keep browsing. The quantity must be a whole number, at least 1, and never more than the stock left.
+R5: Show the cart with a line total for every item and a cart total. The customer can change a quantity or remove an item. An empty cart gives a message.
+R6: Ask the distance to the shop in km and add shipping when the address is outside the delivery zone (see Shipping).
+R7: Take a credit card payment using the card number only, and check it with the Luhn algorithm. A number that fails prints "Sorry, this credit card does not exist." and the customer can try again or choose cash.
+R8: Take cash at the door as the other payment choice. It confirms the order and shows how much to pay on delivery.
+R9: After an order is accepted, print a receipt (items, subtotal, shipping, total, payment method) and take the bought quantities off the stock. A card number is never printed in full: show only the last 4 digits.
+R10: Never crash on bad input. Letters instead of numbers, empty input and out-of-range numbers all give a message and ask again.
+R11: Be built from functions, at least 6, each with a clear job. Use parameters and return values instead of one long block of code.
+
+
+Stretch goals:
+Sort the search results by price or by rating, using a sort you write yourself, once we have covered sorting.
+Let a customer leave a 1 to 5 star review after buying, and update that product's average rating.
+Add a promo code, for example 10% off the cart.
+For cash orders, ask how much cash the customer will hand over and print the change the courier must bring.
+Set a maximum delivery distance and refuse orders beyond it.
+Show the card type from the first digit (a 4 is Visa, 51 to 55 is Mastercard, 34 or 37 is American Express).
+
+
+Shipping: 
+<=5km = Free
+>5km = $10 per km beyond 5km
