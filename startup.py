@@ -13,3 +13,11 @@ class Startup:
         userinput = input("Enter your choice: ").lower()
         return userinput
 
+    def list_all(self):
+        self.cur.execute("SELECT * FROM products")
+        results = self.cur.fetchall()
+
+        for i, (name, stock, price, star_rating, description) in enumerate(results, start=1):
+            print(f"{i}. Product: {name:<20} Stock: {stock:<5} Price: {str(price):<10} "
+                  f"Star Rating: {str(star_rating):<10} Description: {description}")
+

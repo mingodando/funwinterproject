@@ -38,6 +38,8 @@ class Main:
         userinput = self.startup.get_input()
         if userinput == "1":
             self.search.main()
+        elif userinput == "2":
+            self.startup.list_all()
 
 
 if __name__ == "__main__":
