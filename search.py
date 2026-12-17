@@ -1,4 +1,5 @@
 import sqlite3
+import difflib
 
 from startup import Startup
 
@@ -9,15 +10,34 @@ class Search:
         self.cur = self.conn.cursor()
 
 
-    def search(self):
+    def searchfunc(self):
         search = input("Enter your search: ")
+        query = ("SELECT name, stock, price, starrating, description "
+        "FROM PRODUCTS WHERE name LIKE ?")
 
-        self.cur.execute("SELECT * FROM PRODUCTS WHERE name LIKE ?", ('%' + search + '%',))
+
+        self.cur.execute(query, ('%' + search + '%',))
         results = self.cur.fetchall()
 
+        if not results:
+            words = {word
+                     for (name,) in self.cur.execute("SELECT name FROM PRODUCTS")
+                     for word in name.lower().split()}
+            fixed = " ".join(
+                (difflib.get_close_matches(word, words, n=1) or [word])[0]
+                for word in search.lower().split()
+            )
+            self.cur.execute(query, ('%' + fixed + '%',))
+            results = self.cur.fetchall()
+        return results
+
+    def print_products(self):
+        results = self.searchfunc()
         if results:
-            for i, (name, stock, price, star_rating, description) in enumerate (results, start=1):
-                print(
-                    f"{i}. Product: {name:<20} Stock: {stock:<5}  Price: {price:<10} Star Rating: {star_rating:<10} Description: {description}")
+            for i, (name, stock, price, star_rating, description) in enumerate(results, start=1):
+                print(f"{i}. Product: {name:<20} Stock: {stock:<5} Price: {str(price):<10} "
+                      f"Star Rating: {str(star_rating):<10} Description: {description}")
+                return len(results) > 1
         else:
             print("Sorry, no products found!")
+            return False
