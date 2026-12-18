@@ -30,3 +30,8 @@ class Startup:
     def purchase_or_nah():
         userinput = input("1. Add to cart? 2. Nah: ")
         return userinput
+
+    @staticmethod
+    def continue_or_nah():
+        userinput = input("1. Continue? 2. Nah: ")
+        return userinput

@@ -38,6 +38,10 @@ class Main:
         userinput = self.startup.get_input()
         if userinput == "1":
             self.search.main()
+            continueornah = self.startup.continue_or_nah()
+            while continueornah == "1":
+                self.search.main()
+                continueornah = self.startup.continue_or_nah()
         elif userinput == "2":
             self.startup.list_all()
 
