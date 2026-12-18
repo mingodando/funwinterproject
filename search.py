@@ -2,10 +2,12 @@ import sqlite3
 import difflib
 
 from startup import Startup
+from cart import Cart
 
 class Search:
     def __init__(self):
         self.startup = Startup()
+        self.cart = Cart()
         self.conn = sqlite3.connect('products.db')
         self.cur = self.conn.cursor()
 
@@ -38,6 +40,7 @@ class Search:
             for i, (name, stock, price, star_rating, description) in enumerate(results, start=1):
                 print(f"{i}. Product: {name:<20} Stock: {stock:<5} Price: {str(price):<10} "
                       f"Star Rating: {str(star_rating):<10} Description: {description}")
+            self.cart.look_for_product(results)
             return len(results) > 1
         else:
             print("Sorry, no products found!")
