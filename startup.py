@@ -21,3 +21,12 @@ class Startup:
             print(f"{i}. Product: {name:<20} Stock: {stock:<5} Price: {str(price):<10} "
                   f"Star Rating: {str(star_rating):<10} Description: {description}")
 
+    @staticmethod
+    def buy_or_nah():
+        userinput = input("1. Buy 2. Nah: ")
+        return userinput
+
+    @staticmethod
+    def purchase_or_nah():
+        userinput = input("1. Add to cart? 2. Nah: ")
+        return userinput

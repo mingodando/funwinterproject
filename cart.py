@@ -1,7 +1,10 @@
 import sqlite3
 
+from startup import Startup
+
 class Cart:
     def __init__(self):
+        self.startup = Startup()
         self.conn = sqlite3.connect('products.db')
         self.cur = self.conn.cursor()
         self.cart_items = []
@@ -12,17 +15,26 @@ class Cart:
 
         return results
 
+    def main(self, results):
+        userinput = self.startup.buy_or_nah()
+        if userinput == "1":
+            product_number = self.ask_for_product()
+            userinput = self.startup.purchase_or_nah()
+            if userinput == "1":
+                product_name = self.look_for_product(results, product_number)
+                self.add_to_cart(product_name)
+                print(f"Product added to cart! {self.cart_items}")
+
+
     @staticmethod
     def ask_for_product():
         product_number = input("Product number: ")
         return product_number
 
-    def look_for_product(self, results):
-        product_number = int(self.ask_for_product()) - 1
-        product = results[product_number]
+    def look_for_product(self, results, product_number):
+        print('ahh')
+        product = results[int(product_number) -1 ]
         product_name = self.cur.execute(f"SELECT name FROM products WHERE name = '{product[0]}'").fetchone()
-        print(product)
-        print(product_name)
 
         return product_name
 
