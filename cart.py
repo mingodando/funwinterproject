@@ -20,4 +20,6 @@ class Cart:
     def look_for_product(self, results):
         product_number = int(self.ask_for_product()) - 1
         product = results[product_number]
+        product_name = self.cur.execute(f"SELECT name FROM products WHERE name = '{product[0]}'").fetchone()
         print(product)
+        print(product_name)
