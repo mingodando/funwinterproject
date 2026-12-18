@@ -23,3 +23,8 @@ class Cart:
         product_name = self.cur.execute(f"SELECT name FROM products WHERE name = '{product[0]}'").fetchone()
         print(product)
         print(product_name)
+
+        return product_name
+
+    def add_to_cart(self, product_name):
+        self.cart_items.append(product_name)
