@@ -30,12 +30,16 @@ class Main:
         self.search = Search()
         self.startup = Startup()
 
-    def main(self):
+    @staticmethod
+    def intromain():
         print("Available Options:")
         for choice in CHOICES:
             print(choice, end="    ")
 
         print("\n")
+
+    def main(self):
+        self.intromain()
 
         userinput = self.startup.get_input()
         if userinput == "1":
