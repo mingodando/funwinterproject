@@ -20,6 +20,7 @@ class Startup:
         for i, (name, stock, price, star_rating, description) in enumerate(results, start=1):
             print(f"{i}. Product: {name:<20} Stock: {stock:<5} Price: {str(price):<10} "
                   f"Star Rating: {str(star_rating):<10} Description: {description}")
+        return results
 
     @staticmethod
     def buy_or_nah():
@@ -34,4 +35,9 @@ class Startup:
     @staticmethod
     def continue_or_nah():
         userinput = input("1. Continue? 2. Nah: ")
+        return userinput
+
+    @staticmethod
+    def checkout_or_nah():
+        userinput = input("1. Checkout? 2. Nah: ")
         return userinput

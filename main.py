@@ -1,5 +1,6 @@
 from search import Search
 from startup import Startup
+from cart import Cart
 
 #Products:
 PRODUCTS = [
@@ -25,6 +26,7 @@ CHOICES = [
 
 class Main:
     def __init__(self):
+        self.cart = Cart()
         self.search = Search()
         self.startup = Startup()
 
@@ -42,8 +44,16 @@ class Main:
             while continueornah == "1":
                 self.search.main()
                 continueornah = self.startup.continue_or_nah()
+
         elif userinput == "2":
-            self.startup.list_all()
+            results = self.startup.list_all()
+            self.cart.main(results)
+            continueornah = self.startup.continue_or_nah()
+            while continueornah == "1":
+                results = self.startup.list_all()
+                self.cart.main(results)
+                continueornah = self.startup.continue_or_nah()
+
 
 
 if __name__ == "__main__":

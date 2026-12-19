@@ -45,3 +45,14 @@ class Search:
         else:
             print("Sorry, no products found!")
             return False
+
+    def main_listall(self):
+        userinput = self.startup.buy_or_nah()
+        if userinput == "1":
+            product_number = self.cart.ask_for_product()
+            userinput = self.startup.purchase_or_nah()
+            if userinput == "1":
+                results = self.cart.list_all()
+                product_name = self.cart.look_for_product(results, product_number)
+                self.cart.add_to_cart(product_name)
+                print(f"Product added to cart! {self.cart.cart_items}")
