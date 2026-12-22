@@ -33,14 +33,23 @@ class Startup:
     @staticmethod
     def purchase_or_nah():
         userinput = input("1. Add to cart? 2. Nah: ")
+        if userinput != "1" and userinput != "2":
+            print("Invalid input. Please enter 1 or 2.")
+            return Startup.purchase_or_nah()
         return userinput
 
     @staticmethod
     def continue_or_nah():
         userinput = input("1. Continue? 2. Nah: ")
+        if userinput != "1" and userinput != "2":
+            print("Invalid input. Please enter 1 or 2.")
+            return Startup.continue_or_nah()
         return userinput
 
     @staticmethod
     def checkout_or_nah():
         userinput = input("1. Checkout? 2. Nah: ")
+        if userinput != "1" and userinput != "2":
+            print("Invalid input. Please enter 1 or 2.")
+            return Startup.checkout_or_nah()
         return userinput
