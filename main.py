@@ -46,9 +46,7 @@ class Main:
             self.search.main()
             continueornah = self.startup.continue_or_nah()
             while continueornah == "1":
-                self.search.main()
-                continueornah = self.startup.continue_or_nah()
-
+                self.main()
         elif userinput == "2":
             results = self.startup.list_all()
             self.cart.main(results)
@@ -57,8 +55,9 @@ class Main:
                 results = self.startup.list_all()
                 self.cart.main(results)
                 continueornah = self.startup.continue_or_nah()
-
-
+        elif userinput == "3":
+            cart =self.cart.view_cart()
+            print(cart)
 
 if __name__ == "__main__":
     main_app = Main()

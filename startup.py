@@ -25,6 +25,9 @@ class Startup:
     @staticmethod
     def buy_or_nah():
         userinput = input("1. Buy 2. Nah: ")
+        if userinput != "1" and userinput != "2":
+            print("Invalid input. Please enter 1 or 2.")
+            return Startup.buy_or_nah()
         return userinput
 
     @staticmethod
