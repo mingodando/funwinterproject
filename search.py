@@ -2,12 +2,11 @@ import sqlite3
 import difflib
 
 from startup import Startup
-from cart import Cart
 
 class Search:
-    def __init__(self):
+    def __init__(self, cart):
         self.startup = Startup()
-        self.cart = Cart()
+        self.cart = cart
         self.conn = sqlite3.connect('products.db')
         self.cur = self.conn.cursor()
 

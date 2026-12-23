@@ -27,7 +27,7 @@ CHOICES = [
 class Main:
     def __init__(self):
         self.cart = Cart()
-        self.search = Search()
+        self.search = Search(self.cart)
         self.startup = Startup()
 
     @staticmethod
@@ -57,8 +57,11 @@ class Main:
                 continueornah = self.startup.continue_or_nah()
         elif userinput == "3":
             cart =self.cart.view_cart()
-            print(cart)
+            print(f"Products in your cart: {cart}")
+        elif userinput == "5":
+            exit()
 
 if __name__ == "__main__":
     main_app = Main()
-    main_app.main()
+    while True:
+        main_app.main()
