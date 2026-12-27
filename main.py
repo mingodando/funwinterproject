@@ -52,9 +52,7 @@ class Main:
             self.cart.main(results)
             continueornah = self.startup.continue_or_nah()
             while continueornah == "1":
-                results = self.startup.list_all()
-                self.cart.main(results)
-                continueornah = self.startup.continue_or_nah()
+                self.main()
         elif userinput == "3":
             cart =self.cart.view_cart()
             print(f"Products in your cart: {cart}")
